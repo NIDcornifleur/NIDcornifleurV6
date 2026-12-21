@@ -354,9 +354,38 @@ def sequence(name):
         prendre_demande(DEMANDE_VIDEO)
 
 
+def blanches_allumees():
+    """Vrai si les lumières blanches sont allumées (registre 0x00 de la puce, voies 0x5a)."""
+    global _lum
+    l = lum()
+    if l is not None:
+        try:
+            return (l.lire(0x00) & 0x5a) != 0
+        except Exception:
+            _lum = None
+    try:
+        sortie = subprocess.check_output(["i2cget", "-y", "1", "0x70", "0x00"]).strip()
+        return (int(sortie, 16) & 0x5a) != 0
+    except Exception:
+        return False
+
+
 def sequence_photo(name):
-    """Photo : nom, montée complète de la lumière IR, photo, baisse."""
+    """Photo : nom, montée complète de la lumière IR, photo, baisse.
+    21 déc. 2026 (Roméo) : si les lumières BLANCHES sont déjà allumées (ex. pour identifier un œuf),
+    on n'y touche pas : nom, ATTENTE_ANNOTATION s, photo ; les blanches restent allumées."""
     prendre_demande(DEMANDE_PHOTO)
+    if blanches_allumees():
+        try:
+            set_overlay(name)
+            time.sleep(ATTENTE_ANNOTATION)
+            fifo("im")
+            time.sleep(APRES_PHOTO)
+            log("Photo avec les lumières blanches (laissées allumées).")
+        finally:
+            clear_overlay()
+            prendre_demande(DEMANDE_PHOTO)
+        return
     try:
         set_overlay(name)
         debut = ir_commencer()
