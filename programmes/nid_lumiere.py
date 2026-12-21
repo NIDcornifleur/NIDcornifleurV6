@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # nid_lumiere.py — NIDcornifleur v6 : lumière GRADUELLE (21 déc. 2026, demande de Roméo :
-# ne pas effrayer les oiseaux). Installé dans /usr/local/bin. Python 2.7 et 3.5.
+# éviter un éclair sur la vidéo ; les DEL IR sont invisibles pour les oiseaux). Installé dans /usr/local/bin. Python 2.7 et 3.5.
 #
 # Puce des DEL sur I2C (bus 1, adresse 0x70) :
 #   registre 0x00 = voies allumées (0xa5 = IR : voies 1, 3, 6, 8 ; 0x5a = blanches : 2, 4, 5, 7) ;

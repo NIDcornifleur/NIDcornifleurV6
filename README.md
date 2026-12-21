@@ -19,7 +19,8 @@ des NIDcornifleurs. Voir aussi le prototype de la Génération 2 :
 - Horloge DS1307 (I²C 0x68).
 
 ## Lumière graduelle
-Pour ne pas effrayer les oiseaux, la lumière ne s'allume jamais d'un coup (`programmes/nid_lumiere.py`) :
+Les DEL infrarouges sont invisibles pour les oiseaux ; pour éviter un éclair (surexposition) au début
+des vidéos, la lumière ne s'allume jamais d'un coup (`programmes/nid_lumiere.py`) :
 montée de l'intensité en 2,5 s, baisse en 1 s. La vidéo démarre pendant la montée et dure 15 s au total.
 Les boutons de lumière de la page utilisent aussi la montée et la baisse.
 

@@ -59,7 +59,7 @@ FIFO = "/var/www/html/FIFO"
 DELAY_BEFORE_RECORD = 1.5   # (ancien délai fixe ; ne sert plus depuis la lumière graduelle)
 RECORD_SECONDS = 15         # durée TOTALE de la vidéo (montée de la lumière comprise)
 
-# 21 déc. 2026 (Roméo : ne pas effrayer les oiseaux) : lumière GRADUELLE, comme la G2.
+# 21 déc. 2026 (Roméo : éviter un éclair sur la vidéo ; les DEL IR sont invisibles pour les oiseaux) : lumière GRADUELLE, comme la G2.
 #  Nom écrit -> la lumière IR monte doucement (nid_lumiere.MONTEE = 2,5 s) -> la vidéo démarre
 #  ATTENTE_ANNOTATION s après le début de la montée (la caméra relit le nom ~1 fois/s) ->
 #  15 s au total -> la lumière baisse doucement (nid_lumiere.DESCENTE = 1 s).
