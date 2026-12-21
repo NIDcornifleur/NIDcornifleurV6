@@ -23,6 +23,8 @@ Les DEL infrarouges sont invisibles pour les oiseaux ; pour éviter un éclair (
 des vidéos, la lumière ne s'allume jamais d'un coup (`programmes/nid_lumiere.py`) :
 montée de l'intensité en 2,5 s, baisse en 1 s. La vidéo démarre pendant la montée et dure 15 s au total.
 Les boutons de lumière de la page utilisent aussi la montée et la baisse.
+Si les lumières blanches sont déjà allumées (par exemple pour identifier un œuf), la photo et la vidéo
+se font avec les blanches seules, qui restent allumées ensuite.
 
 ## Système
 - Raspbian 9 Stretch, Python 2.7 (lecteur RFID) et 3.5, PHP 7.0.

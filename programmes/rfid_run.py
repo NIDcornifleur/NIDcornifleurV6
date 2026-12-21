@@ -323,7 +323,9 @@ def record_15s(debut_lumiere):
             if prendre_demande(DEMANDE_ARRET):
                 log("Arrêt demandé depuis la page web.")
                 return False
-            if niveau_montee(debut_lumiere) < 1:
+            if debut_lumiere is None:          # lumières blanches : on n'y touche pas
+                time.sleep(0.2)
+            elif niveau_montee(debut_lumiere) < 1:
                 ir_niveau(debut_lumiere)
                 time.sleep(0.04)
             else:
@@ -336,9 +338,24 @@ def record_15s(debut_lumiere):
 
 def sequence(name):
     """Tag ou bouton : nom sur l'image, la lumière IR commence à monter, la vidéo démarre
-    pendant la montée (15 s au total), puis la lumière baisse doucement."""
+    pendant la montée (15 s au total), puis la lumière baisse doucement.
+    21 déc. 2026 (Roméo) : si les lumières BLANCHES sont déjà allumées, on n'y touche pas :
+    nom, ATTENTE_ANNOTATION s, vidéo 15 s avec les blanches seules ; elles restent allumées."""
     prendre_demande(DEMANDE_VIDEO)
     prendre_demande(DEMANDE_ARRET)
+    if blanches_allumees():
+        try:
+            set_overlay(name)
+            time.sleep(ATTENTE_ANNOTATION)
+            if prendre_demande(DEMANDE_ARRET):
+                log("Arrêt demandé avant le début de la vidéo.")
+                return
+            log("Vidéo avec les lumières blanches (laissées allumées).")
+            record_15s(None)
+        finally:
+            clear_overlay()
+            prendre_demande(DEMANDE_VIDEO)
+        return
     try:
         set_overlay(name)
         debut = ir_commencer()
