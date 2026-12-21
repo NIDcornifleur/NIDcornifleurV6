@@ -131,7 +131,7 @@
       if (!document.hidden) { suivre_etat(); recharger_apercu(); }
    });
 
-   // ---------- Éteindre l’appareil : 2 touchers, puis compte à rebours ----------
+   // ---------- Éteindre l’appareil : 2 touchers, puis consigne (2 clignotements) ----------
    var confirme = false, minuterie = null;
    function nid_eteindre(b) {
       if (!confirme) {
@@ -148,14 +148,13 @@
       var x = new XMLHttpRequest();
       x.open("GET", "cmd_func.php?cmd=shutdown", true);
       x.send();
-      var reste = 30;
-      var t = setInterval(function () {
-         reste--;
-         b.value = "Arrêt en cours… " + reste + " s";
-         b.style.opacity = (reste % 2) ? "1" : "0.6";
-         if (reste <= 0) { clearInterval(t); b.style.opacity = "1"; b.value = "Vous pouvez débrancher l’appareil"; }
-      }, 1000);
-      b.value = "Arrêt en cours… 30 s";
+      // 21 déc. 2026 (Roméo) : plus de compte à rebours. Le vrai signal vient de l'appareil :
+      // les lumières blanches clignotent 2 fois tout à la fin de l'arrêt (nid-arret) ; on peut alors
+      // débrancher proprement. Le Wi-Fi s'arrête avant : la page ne peut pas voir ce moment elle-même.
+      b.style.whiteSpace = "normal";
+      b.value = "Débranchez après les 2 clignotements. Sinon, redémarrage dans 1 minute.";
+      var n = 0;
+      setInterval(function () { n++; b.style.opacity = (n % 2) ? "0.6" : "1"; }, 1000);
    }
 
    // ---------- État réel des lumières (puce I2C), toutes les 2 s ----------
