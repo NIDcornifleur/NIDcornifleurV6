@@ -1,0 +1,8 @@
+#!/bin/sh
+# NIDcornifleur v6 (21 déc. 2026) : signal « arrêt presque terminé » = 2 clignotements des DEL blanches.
+# Exécuté par systemd tout à la fin de l'arrêt (fichiers déjà protégés), juste avant la coupure.
+# Seulement pour un arrêt (poweroff / halt), pas pour un redémarrage.
+case "$1" in
+  poweroff|halt) /usr/bin/python3 /usr/local/bin/nid_lumiere.py clignoter 2 ;;
+esac
+exit 0

@@ -33,6 +33,8 @@ MONTEE = 2.5        # s
 DESCENTE = 1.0      # s
 GAMMA = 2.2         # montée régulière pour l'œil
 PAS = 0.04          # s entre deux réglages
+CLIGNOTE_ALLUME = 0.3   # s, signaux « prêt » (3 fois) et « arrêt » (2 fois), 21 déc. 2026
+CLIGNOTE_ETEINT = 0.3
 
 CHOIX = {
     "ir": (MASQUE_IR, VOIES_IR),
@@ -88,6 +90,18 @@ class Lumiere(object):
             time.sleep(PAS)
         self.regler(voies, 1.0)
 
+    def clignoter(self, fois, masque=MASQUE_BLANCHES, voies=VOIES_BLANCHES):
+        """Signal : DEL (blanches par défaut) allumées / éteintes « fois » fois, puis éteintes."""
+        self.ecrire(REG_COURANT, COURANT)
+        for r in voies:
+            self.ecrire(r, NIVEAU_MAX)
+        for i in range(fois):
+            self.ecrire(REG_VOIES, masque)
+            time.sleep(CLIGNOTE_ALLUME)
+            self.eteindre()
+            if i < fois - 1:
+                time.sleep(CLIGNOTE_ETEINT)
+
     def descendre(self, duree=DESCENTE):
         voies = self.voies_allumees()
         if voies:
@@ -122,8 +136,17 @@ def repli_eteindre():
 
 def main(argv):
     choix = argv[1] if len(argv) > 1 else ""
+    if choix == "clignoter":
+        # Signaux du 21 déc. 2026 : 3 fois = appareil prêt (service nid-pret) ;
+        # 2 fois = arrêt presque terminé (/lib/systemd/system-shutdown/nid-arret).
+        try:
+            fois = int(argv[2]) if len(argv) > 2 else 3
+            Lumiere().clignoter(fois)
+        except Exception as e:
+            print("nid_lumiere : clignotement impossible (%s)" % e)
+        return 0
     if choix not in CHOIX and choix != "eteindre":
-        print("Utilisation : nid_lumiere.py ir | blanches | tout | eteindre")
+        print("Utilisation : nid_lumiere.py ir | blanches | tout | eteindre | clignoter N")
         return 2
     try:
         lum = Lumiere()

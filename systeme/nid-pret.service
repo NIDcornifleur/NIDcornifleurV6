@@ -1,0 +1,10 @@
+[Unit]
+Description=NIDcornifleur v6 - signal pret (3 clignotements des DEL blanches)
+After=rc-local.service apache2.service hostapd.service dnsmasq.service nidcornifleur.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/bin/nid_lumiere.py clignoter 3
+
+[Install]
+WantedBy=multi-user.target
