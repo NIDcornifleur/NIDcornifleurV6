@@ -1,0 +1,8 @@
+annotation %a %Y.%M.%D %h:%m:%s NIDcornifleurV6 MAITRE
+anno_text_size 40
+video_width 1296
+video_height 972
+tl_interval 600
+motion_external 0
+motion_startframes 1
+motion_stopframes 50

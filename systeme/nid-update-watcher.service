@@ -1,0 +1,14 @@
+# /etc/systemd/system/nid-update-watcher.service
+[Unit]
+Description=Surveillance automatique des mises a jour NIDcornifleur
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+ExecStart=/opt/nid_update/watch_update.sh
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

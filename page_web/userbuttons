@@ -1,0 +1,10 @@
+#User buttons definitions
+#maximum of six buttons
+#Make sure no spaces between buttonname and macroname
+#buttonname,macro
+Éteindre les lumières,led_all_off.sh
+IR,led_ir_full.sh
+#IR + Blanches,led_blanches_et_ir_full.sh
+Blanches,blanches_max.sh
+#Redémarrer,reboot.sh
+#10 secondes,10sec.sh

@@ -1,0 +1,17 @@
+[Unit]
+Description=NIDcornifleur v6 - lecture RFID (PN532) et video 15 s
+# rc.local cree /dev/shm/mjpeg et lance la camera (raspimjpeg)
+After=rc-local.service
+Wants=rc-local.service
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/bin/python2 -u /usr/local/bin/rfid_run.py
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target

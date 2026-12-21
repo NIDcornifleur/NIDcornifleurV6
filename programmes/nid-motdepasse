@@ -1,0 +1,28 @@
+#!/bin/bash
+# nid-motdepasse — NIDcornifleur v6 (19 déc. 2026) : définit le mot de passe du « Mode avancé » de la page web.
+# Utilisation (sur le Pi) : sudo nid-motdepasse
+# Le mot de passe n'est jamais gardé en clair : seulement son empreinte chiffrée (password_hash de PHP)
+# dans /etc/nidcornifleur/avance.hash, lisible par le serveur web seulement.
+set -e
+if [ "$(id -u)" != "0" ]; then
+    echo "À lancer avec sudo : sudo nid-motdepasse"
+    exit 1
+fi
+read -r -s -p "Nouveau mot de passe du mode avancé : " MDP1; echo
+read -r -s -p "Encore une fois : " MDP2; echo
+if [ -z "$MDP1" ]; then
+    echo "Mot de passe vide : rien changé."
+    exit 1
+fi
+if [ "$MDP1" != "$MDP2" ]; then
+    echo "Les deux mots de passe sont différents : rien changé."
+    exit 1
+fi
+mkdir -p /etc/nidcornifleur
+HASH=$(NID_MDP="$MDP1" php -r 'echo password_hash(getenv("NID_MDP"), PASSWORD_DEFAULT);')
+umask 027
+printf '%s\n' "$HASH" > /etc/nidcornifleur/avance.hash.tmp
+chown root:www-data /etc/nidcornifleur/avance.hash.tmp
+chmod 640 /etc/nidcornifleur/avance.hash.tmp
+mv -f /etc/nidcornifleur/avance.hash.tmp /etc/nidcornifleur/avance.hash
+echo "Mot de passe du mode avancé enregistré."
