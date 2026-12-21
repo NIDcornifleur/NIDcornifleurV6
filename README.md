@@ -61,3 +61,8 @@ L'appareil a deux mots de passe, qui ne sont pas dans ce dépôt :
 
 ## Licence
 MIT (voir `LICENSE`). RPi Cam Web Interface et Adafruit_Python_PN532 gardent leurs propres licences.
+
+## Documents
+
+- [`documents/Comparatif avant-après 2026-12-21.odt`](documents/) : ce qui a changé le 21 déc. 2026 sur la G2 et le v6
+  (lumière graduelle, signaux de clignotement au démarrage et à l'arrêt, bouton Éteindre).
