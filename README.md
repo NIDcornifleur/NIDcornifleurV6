@@ -23,8 +23,12 @@ Les DEL infrarouges sont invisibles pour les oiseaux ; pour éviter un éclair (
 des vidéos, la lumière ne s'allume jamais d'un coup (`programmes/nid_lumiere.py`) :
 montée de l'intensité en 2,5 s, baisse en 1 s. La vidéo démarre pendant la montée et dure 15 s au total.
 Les boutons de lumière de la page utilisent aussi la montée et la baisse.
-Signaux : les DEL blanches clignotent 3 fois quand l'appareil est prêt (service `nid-pret`) et 2 fois
-tout à la fin d'un arrêt (`systeme/nid-arret` → `/lib/systemd/system-shutdown/`) : on peut alors débrancher.
+
+Signaux en morse sur les DEL blanches (22 déc. 2026, comme la G2) :
+- **O** (`— — —`, « Open ») : l'appareil est prêt (service `nid-pret`) ;
+- **C** (`— · — ·`, « Close ») : tout à la fin d'un arrêt (`systeme/nid-arret` → `/lib/systemd/system-shutdown/`), on peut débrancher ;
+- **MA** (`— —  · —`) : ouverture du mode avancé (par `rfid_run.py`, jamais pendant une vidéo).
+
 Si les lumières blanches sont déjà allumées (par exemple pour identifier un œuf), la photo et la vidéo
 se font avec les blanches seules, qui restent allumées ensuite.
 
@@ -65,4 +69,4 @@ MIT (voir `LICENSE`). RPi Cam Web Interface et Adafruit_Python_PN532 gardent leu
 ## Documents
 
 - [`documents/Comparatif avant-après 2026-12-21.odt`](documents/) : ce qui a changé le 21 déc. 2026 sur la G2 et le v6
-  (lumière graduelle, signaux de clignotement au démarrage et à l'arrêt, bouton Éteindre).
+  (lumière graduelle, signaux au démarrage et à l'arrêt, bouton Éteindre), avec les signaux en morse (22 déc. 2026).

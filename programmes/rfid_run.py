@@ -74,6 +74,11 @@ DEMANDE_PHOTO = "/dev/shm/mjpeg/demande_photo"
 APRES_PHOTO = 1.5
 SANS_TAG = "SANS TAG"
 
+# 22 déc. 2026 (idée de Roméo, VA2RJ) : à l'ouverture de la page « Mode avancé », les DEL
+# blanches épellent « MA » en morse. Demande ignorée si elle a attendu (vidéo en cours).
+DEMANDE_MORSE = "/dev/shm/mjpeg/demande_morse"
+MORSE_AGE_MAX = 3           # s
+
 # Programmation des TAGS (page tags.php)
 MODE_GRAVURE = "/dev/shm/mjpeg/mode_gravure"
 DEMANDE_TAG = "/dev/shm/mjpeg/demande_tag"
@@ -313,6 +318,25 @@ def prendre_demande(chemin):
         return False
 
 
+def demande_morse_recente():
+    try:
+        age = time.time() - os.stat(DEMANDE_MORSE).st_mtime
+    except OSError:
+        return False
+    return prendre_demande(DEMANDE_MORSE) and age < MORSE_AGE_MAX
+
+
+def signal_mode_avance():
+    l = lum()
+    if l is None:
+        return
+    try:
+        l.morse("MA")
+        log("Mode avancé : signal MA en morse.")
+    except Exception as e:
+        log("Signal MA impossible (%s)." % e)
+
+
 def record_15s(debut_lumiere):
     """Vidéo de RECORD_SECONDS ; la lumière continue sa montée pendant la vidéo.
     Renvoie False si l'arrêt a été demandé depuis la page."""
@@ -539,7 +563,7 @@ def arret_demande(*_):
 def main():
     signal.signal(signal.SIGTERM, arret_demande)
     verifier_nichoirs(force=True)
-    for d in (DEMANDE_VIDEO, DEMANDE_ARRET, DEMANDE_PHOTO, DEMANDE_TAG):
+    for d in (DEMANDE_VIDEO, DEMANDE_ARRET, DEMANDE_PHOTO, DEMANDE_TAG, DEMANDE_MORSE):
         prendre_demande(d)
     clear_overlay()
 
@@ -581,6 +605,8 @@ def main():
             log("Programmation des TAGS : page fermée, retour au fonctionnement normal.")
             en_gravure = False
             vu_a = time.time()
+        if demande_morse_recente():
+            signal_mode_avance()
         bouton = prendre_demande(DEMANDE_VIDEO)
         photo = False
         if not bouton:

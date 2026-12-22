@@ -131,7 +131,7 @@
       if (!document.hidden) { suivre_etat(); recharger_apercu(); }
    });
 
-   // ---------- Éteindre l’appareil : 2 touchers, puis consigne (2 clignotements) ----------
+   // ---------- Éteindre l’appareil : 2 touchers, puis consigne ----------
    var confirme = false, minuterie = null;
    function nid_eteindre(b) {
       if (!confirme) {
@@ -149,10 +149,10 @@
       x.open("GET", "cmd_func.php?cmd=shutdown", true);
       x.send();
       // 21 déc. 2026 (Roméo) : plus de compte à rebours. Le vrai signal vient de l'appareil :
-      // les lumières blanches clignotent 2 fois tout à la fin de l'arrêt (nid-arret) ; on peut alors
+      // les lumières blanches font la lettre C en morse tout à la fin de l'arrêt (nid-arret) ; on peut alors
       // débrancher proprement. Le Wi-Fi s'arrête avant : la page ne peut pas voir ce moment elle-même.
       b.style.whiteSpace = "normal";
-      b.value = "Débranchez après les 2 clignotements. Sinon, redémarrage dans 1 minute.";
+      b.value = "Débranchez après le clignotement. Sinon, redémarrage dans 1 minute.";
       var n = 0;
       setInterval(function () { n++; b.style.opacity = (n % 2) ? "0.6" : "1"; }, 1000);
    }

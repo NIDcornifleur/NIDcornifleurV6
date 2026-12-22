@@ -16,6 +16,12 @@
       exit;
    }
 
+   // 22 déc. 2026 (idée de Roméo, VA2RJ) : à l'ouverture de cette page, les DEL blanches épellent
+   // « MA » en morse (fait par rfid_run.py, jamais pendant une vidéo).
+   if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+      @file_put_contents("/dev/shm/mjpeg/demande_morse", date("c"));
+   }
+
    if (!empty($_SESSION['nid_avance'])) {
       header('Location: camera.php');
       exit;
