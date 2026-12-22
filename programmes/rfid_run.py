@@ -1,6 +1,6 @@
 #!/usr/bin/env python2
 # -*- coding: utf-8 -*-
-# NIDcornifleur v6 (NIDcornifleur13, Stretch) — lecture RFID (PN532) -> DEL IR -> nom sur l'image -> vidéo 15 s
+# NIDcornifleur v6 (NIDcornifleurV6maitreG2, Stretch) — lecture RFID (PN532) -> DEL IR -> nom sur l'image -> vidéo 15 s
 # Remplace listen10sec.py (lancé par rc.local). Même comportement que la G2 (rfid_run.py), adapté :
 #  - Python 2.7 (la bibliothèque Adafruit_PN532 de cet appareil n'existe qu'en Python 2) ;
 #  - PN532 sur les ANCIENNES broches : CS 18, MOSI 23, MISO 24, SCLK 25 (pas de fil RST) ;
